@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero index is included once and contributes 1 at degree zero. Terms outside the finite cutoffs vanish because their x powers are strictly above m.",
+      "clause": "bilateral-coefficient-definition",
+      "conclusion": "Finset.range (m + 1) and Finset.Icc 1 m give the coefficient at degree m of the stated bilateral generating function.",
+      "definitions": "PowerSeries.coeff reads the coefficient of x^m. Natural powers encode the nonnegative terms and the exact rational rewrite for j = −k uses the formal inverse.",
+      "dependencies": "Mathlib supplies the coefficient, formal inverse and complex-valued power series. The independent Lean audit checks both degree cutoffs and the constant term.",
+      "hypotheses": "The OEIS base is 2. The denominator of each negative-index term has constant coefficient 1 since k ≥ 1.",
+      "nonvacuity": "The coefficient is defined at every degree, and the direct expansion agrees with the 301 published values.",
+      "quantifiers": "All integer summation indices and all natural coefficient degrees, including zero, are accounted for.",
+      "scope_and_credit": "The generating function is the NAME entry in Paul D. Hanna's OEIS A363558. The formal finite sums reproduce the coefficient convention of TrureTuring preregistration #18660.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "p = 2 and p = 3 lie outside the range. The least included prime is 5. At p = 3, the actual coefficient is 77 and the displayed expression is 76.",
+      "clause": "prime-index-conjecture",
+      "conclusion": "The equality holds in the stated direction for every eligible p with the exact right hand side p·2^(p−1)+4^p.",
+      "definitions": "The let-bound a is the exact A363558 coefficient function. The left product casts p to ℂ and both powers have natural exponents.",
+      "dependencies": "The exact solution applies D5.S1.Recurrence.HannaBilateral.OeisA363558Prime.result at 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f. Upstream evaluates the divisors 1 and p and normalizes the powers of 2.",
+      "hypotheses": "The two hypotheses are primality and the strict lower bound. The base is fixed in a.",
+      "nonvacuity": "Lean verifies primality and the bound at p = 5, whose coefficient also agrees with the original table.",
+      "quantifiers": "Every natural p satisfying Nat.Prime p and 3 < p is quantified.",
+      "scope_and_credit": "Hanna's original conjecture is the final FORMULA line. This clause covers the entire prime-index conjecture. The preceding dyadic conjecture has disjoint index set and its own production record.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6cd9c017a419fc32555f400453a693506017ca505ef7c39cbdff7ddf5b2002c1",
+  "repository": "lean4human/L4H-20261208-040220-CA08-OeisA363558Prime",
+  "reviewer_operation": "site-review-jNyfWMTZjvYimrRkzabXUlFM2nAE_WYUhCxtlmRFmto",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS history attributes both lines to Hanna's 2023 revision 2. The approved entry's NAME, FORMULA and offset 0 agree with the coefficientwise interpretation. Rewriting the negative-index rational term transfers all negative powers of x into the prefactor x^(2k²−k), so the denominator is a unit and coefficient extraction bounds each side of the bilateral sum. The frozen target and both language versions preserve the same degree, base, primes, strict bound and equality. The table matches the reconstructed expansion at degrees 0 through 300. The frozen proposition and the cited upstream claim are definitionally equal, and the exact Solution.lean proves the full proposition with propext, Classical.choice and Quot.sound.",
+  "source_digest": "879af3ae4fc0d7bb6af3e9dde8e410be4e131cfbbb4af49a5c6b794e3ab2e05a",
+  "target_id": "proposition"
+}
