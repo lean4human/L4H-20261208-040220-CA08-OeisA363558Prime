@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-040220-CA08-OeisA363558Prime",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Set $c=2$ in $\\mathbb C$. For each integer $j$, interpret the summand $x^j(c+x^j)^{2j}$ as a formal power series by putting\n$$\nT_j(x)=\n\\begin{cases}\nx^j(c+x^j)^{2j}, & j\\ge0,\\\\[2pt]\nx^{2k^2-k}\\bigl((1+cx^k)^{2k}\\bigr)^{-1}, & j=-k,\\ k\\ge1.\n\\end{cases}\n$$\nThe inverse is taken in $\\mathbb C[[x]]$ because $(1+cx^k)^{2k}$ has constant term $1$. For each $m\\in\\mathbb N$ including $0$, define the coefficient of the bilateral sum by\n$$\na(m)=\\sum_{j=0}^{m}[x^m]T_j(x)+\\sum_{k=1}^{m}[x^m]T_{-k}(x).\n$$\nThe positive-index terms start at degree at least $j$, and the negative-index terms start at degree $2k^2-k\\ge k$. Thus every term omitted by these finite sums has coefficient zero at degree $m$.\n\nProve that for every prime $p>3$,\n$$\na(p)=p\\,2^{p-1}+4^p.\n$$",
+          "title": "Hanna’s A363558 prime-index coefficient formula",
+          "value": "The formula gives an exact coefficient at every prime degree greater than three in Hanna’s bilateral generating series."
+        },
+        "zh": {
+          "statement": "在 $\\mathbb C$ 中取 $c=2$。对每个整数 $j$，将项 $x^j(c+x^j)^{2j}$ 按下式解释为形式幂级数\n$$\nT_j(x)=\n\\begin{cases}\nx^j(c+x^j)^{2j}, & j\\ge0,\\\\[2pt]\nx^{2k^2-k}\\bigl((1+cx^k)^{2k}\\bigr)^{-1}, & j=-k,\\ k\\ge1.\n\\end{cases}\n$$\n由于 $(1+cx^k)^{2k}$ 的常数项为 $1$，其逆元取在 $\\mathbb C[[x]]$ 中。对每个自然数 $m$（含 $0$），按下式定义双边和的系数\n$$\na(m)=\\sum_{j=0}^{m}[x^m]T_j(x)+\\sum_{k=1}^{m}[x^m]T_{-k}(x).\n$$\n正指标项的最低可能次数为 $j$，负指标项的起始次数为 $2k^2-k\\ge k$。因此，有限和中略去的各项在 $m$ 次的系数均为零。\n\n证明对每个大于 $3$ 的素数 $p$，都有\n$$\na(p)=p\\,2^{p-1}+4^p.\n$$",
+          "title": "Hanna 的 OEIS A363558 素数下标系数公式",
+          "value": "该公式给出 Hanna 双边生成级数中每个大于 3 的素数次数所对应的精确系数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A363558, NAME (%N) and the last FORMULA (%F), “a(p) = p*2^(p-1) + 4^p for primes p > 3 (conjecture).”",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the prime-index formula as a conjecture in OEIS A363558 (2023). TrureTuring proves the full assertion for every prime greater than three in D5.S1.Recurrence.HannaBilateral.OeisA363558Prime.result at 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f.",
+        "revision": "577db502578a46aa7a0bc330aaa1afcdc0f9a52b",
+        "sha256": "879af3ae4fc0d7bb6af3e9dde8e410be4e131cfbbb4af49a5c6b794e3ab2e05a"
+      },
+      "state": "preparing",
+      "target_digest": "f79e3113fbb75ea8274952e493fcc93b5f6c3cca346a680d5da7463d9b4a98dc"
+    }
+  }
 }
