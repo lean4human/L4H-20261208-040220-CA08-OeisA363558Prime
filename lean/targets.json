@@ -24,6 +24,30 @@
           "value": "该公式给出 Hanna 双边生成级数中每个大于 3 的素数次数所对应的精确系数。"
         }
       },
+      "review": {
+        "boundary_cases": "The j = 0 term is 1, giving a(0) = 1. Negative-index terms begin at 2k²−k ≥ k for k ≥ 1. At p = 3 the coefficient has an extra 1, so the strict bound is material.",
+        "correspondence": {
+          "conclusion": "At every such p, the degree-p coefficient equals p·2^(p−1)+4^p as a complex equality with p cast from ℕ.",
+          "correspondence": "The English and Chinese statements use the same finite coefficient conventions and prime quantifier. The actual frozen Target.lean spells out those sums and defines an unparameterized Prop. The audited upstream claim is definitionally equal to it.",
+          "definitions": "For j ≥ 0 take x^j(2+x^j)^(2j). Substituting j = −k and factoring x^(−k) from the parenthesis yields x^(2k²−k)(1+2x^k)^(−2k). The second factor is a unit expanded at x = 0. At degree m the respective sums are over 0 ≤ j ≤ m and 1 ≤ k ≤ m.",
+          "hypotheses": "p ranges over natural primes strictly greater than 3 and the generating-function parameter is fixed at 2.",
+          "reviewer": "site-review-jNyfWMTZjvYimrRkzabXUlFM2nAE_WYUhCxtlmRFmto",
+          "scope": "This covers the second A363558 conjecture. The adjacent dyadic formula has indices 2^n with n > 0. It is recorded separately under CA07. Related OEIS entries with other parameter values define different sequences.",
+          "source_statement": "OEIS A363558, NAME and the final FORMULA entry. The generating function and both conjectures appear in Hanna's revision 2 and carry through to the approved revision 17."
+        },
+        "dependencies": "The target uses Mathlib formal power series and complex numbers. The supplied Solution.lean imports the pinned prime theorem, which uses the shared coefficient definition and coeffA_prime from the preceding module. Both upstream modules and the frozen target compile with Lean 4.35.0.",
+        "domains": "The bilateral summation indices are integers. Degrees and the prime index are natural numbers, with coefficients and both sides of the equality in ℂ.",
+        "evidence": {
+          "audit_sha256": "0bebdf7a82ac0e205fed269730d4d907a6a39de34cf3139a8b0d20f29c8d9143",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6cd9c017a419fc32555f400453a693506017ca505ef7c39cbdff7ddf5b2002c1"
+        },
+        "nonvacuity": "p = 5 is prime and greater than 3, and gives a(5) = 1104. All coefficient sums are finite because each omitted summand starts above the degree being read.",
+        "preparer": "site-publication-577db502578a46aa7a0bc330aaa1afcdc0f9a52b",
+        "reviewer": "site-review-jNyfWMTZjvYimrRkzabXUlFM2nAE_WYUhCxtlmRFmto",
+        "source_sha256": "879af3ae4fc0d7bb6af3e9dde8e410be4e131cfbbb4af49a5c6b794e3ab2e05a",
+        "target_digest": "f79e3113fbb75ea8274952e493fcc93b5f6c3cca346a680d5da7463d9b4a98dc"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "577db502578a46aa7a0bc330aaa1afcdc0f9a52b",
         "sha256": "879af3ae4fc0d7bb6af3e9dde8e410be4e131cfbbb4af49a5c6b794e3ab2e05a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f79e3113fbb75ea8274952e493fcc93b5f6c3cca346a680d5da7463d9b4a98dc"
     }
   }
