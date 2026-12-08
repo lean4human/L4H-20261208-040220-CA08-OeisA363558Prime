@@ -1,0 +1,81 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Set $c=2$ in $\\mathbb C$. For each integer $j$, interpret the summand $x^j(c+x^j)^{2j}$ as a formal power series by putting\n$$\nT_j(x)=\n\\begin{cases}\nx^j(c+x^j)^{2j}, & j\\ge0,\\\\[2pt]\nx^{2k^2-k}\\bigl((1+cx^k)^{2k}\\bigr)^{-1}, & j=-k,\\ k\\ge1.\n\\end{cases}\n$$\nThe inverse is taken in $\\mathbb C[[x]]$ because $(1+cx^k)^{2k}$ has constant term $1$. For each $m\\in\\mathbb N$ including $0$, define the coefficient of the bilateral sum by\n$$\na(m)=\\sum_{j=0}^{m}[x^m]T_j(x)+\\sum_{k=1}^{m}[x^m]T_{-k}(x).\n$$\nThe positive-index terms start at degree at least $j$, and the negative-index terms start at degree $2k^2-k\\ge k$. Thus every term omitted by these finite sums has coefficient zero at degree $m$.",
+      "id": "bilateral-coefficient-definition",
+      "lean_fragment": "let a (m : ℕ) : ℂ :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every prime $p>3$,\n$$\na(p)=p\\,2^{p-1}+4^p.\n$$",
+      "id": "prime-index-conjecture",
+      "lean_fragment": "∀ p : ℕ, p.Prime → 3 < p → a p = (p : ℂ) * (2 : ℂ) ^ (p - 1) + (4 : ℂ) ^ p",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-577db502578a46aa7a0bc330aaa1afcdc0f9a52b",
+  "reading": {
+    "en": {
+      "contribution": "The target makes the expansion at zero explicit over complex formal power series and states the full A363558 prime-index formula.",
+      "credit": "Paul D. Hanna added the generating function and conjecture in OEIS A363558 revision 2, dated August 1, 2023. Revision 17 approved the entry on August 7, 2023. TrureTuring supplies the full Lean proof at 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f in D5.S1.Recurrence.HannaBilateral.OeisA363558Prime.result.",
+      "motivation": "Hanna's conjecture gives the exact coefficient at each prime degree above three for his bilateral generating function.",
+      "statement": "Set $c=2$ in $\\mathbb C$. For each integer $j$, interpret the summand $x^j(c+x^j)^{2j}$ as a formal power series by putting\n$$\nT_j(x)=\n\\begin{cases}\nx^j(c+x^j)^{2j}, & j\\ge0,\\\\[2pt]\nx^{2k^2-k}\\bigl((1+cx^k)^{2k}\\bigr)^{-1}, & j=-k,\\ k\\ge1.\n\\end{cases}\n$$\nThe inverse is taken in $\\mathbb C[[x]]$ because $(1+cx^k)^{2k}$ has constant term $1$. For each $m\\in\\mathbb N$ including $0$, define the coefficient of the bilateral sum by\n$$\na(m)=\\sum_{j=0}^{m}[x^m]T_j(x)+\\sum_{k=1}^{m}[x^m]T_{-k}(x).\n$$\nThe positive-index terms start at degree at least $j$, and the negative-index terms start at degree $2k^2-k\\ge k$. Thus every term omitted by these finite sums has coefficient zero at degree $m$.\n\nProve that for every prime $p>3$,\n$$\na(p)=p\\,2^{p-1}+4^p.\n$$",
+      "title": "Hanna’s A363558 prime-index coefficient formula"
+    },
+    "zh": {
+      "contribution": "题目明确在复系数形式幂级数中按零点展开，形式化 A363558 的完整素数下标公式。",
+      "credit": "Paul D. Hanna 于 2023 年 8 月 1 日在 OEIS A363558 第 2 版加入生成函数和猜想。该条目于同年 8 月 7 日在第 17 版获批。TrureTuring 固定提交 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f 的 D5.S1.Recurrence.HannaBilateral.OeisA363558Prime.result 给出完整 Lean 证明。",
+      "motivation": "Hanna 的猜想给出其双边生成级数在每个大于三的素数次数处的精确系数。",
+      "statement": "在 $\\mathbb C$ 中取 $c=2$。对每个整数 $j$，将项 $x^j(c+x^j)^{2j}$ 按下式解释为形式幂级数\n$$\nT_j(x)=\n\\begin{cases}\nx^j(c+x^j)^{2j}, & j\\ge0,\\\\[2pt]\nx^{2k^2-k}\\bigl((1+cx^k)^{2k}\\bigr)^{-1}, & j=-k,\\ k\\ge1.\n\\end{cases}\n$$\n由于 $(1+cx^k)^{2k}$ 的常数项为 $1$，其逆元取在 $\\mathbb C[[x]]$ 中。对每个自然数 $m$（含 $0$），按下式定义双边和的系数\n$$\na(m)=\\sum_{j=0}^{m}[x^m]T_j(x)+\\sum_{k=1}^{m}[x^m]T_{-k}(x).\n$$\n正指标项的最低可能次数为 $j$，负指标项的起始次数为 $2k^2-k\\ge k$。因此，有限和中略去的各项在 $m$ 次的系数均为零。\n\n证明对每个大于 $3$ 的素数 $p$，都有\n$$\na(p)=p\\,2^{p-1}+4^p.\n$$",
+      "title": "Hanna 的 OEIS A363558 素数下标系数公式"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-040220-CA08-OeisA363558Prime",
+  "review_scope": {
+    "boundary_cases": "The j = 0 term is 1, giving a(0) = 1. Negative-index terms begin at 2k²−k ≥ k for k ≥ 1. At p = 3 the coefficient has an extra 1, so the strict bound is material.",
+    "correspondence": {
+      "conclusion": "At every such p, the degree-p coefficient equals p·2^(p−1)+4^p as a complex equality with p cast from ℕ.",
+      "correspondence": "The English and Chinese statements use the same finite coefficient conventions and prime quantifier. The actual frozen Target.lean spells out those sums and defines an unparameterized Prop. The audited upstream claim is definitionally equal to it.",
+      "definitions": "For j ≥ 0 take x^j(2+x^j)^(2j). Substituting j = −k and factoring x^(−k) from the parenthesis yields x^(2k²−k)(1+2x^k)^(−2k). The second factor is a unit expanded at x = 0. At degree m the respective sums are over 0 ≤ j ≤ m and 1 ≤ k ≤ m.",
+      "hypotheses": "p ranges over natural primes strictly greater than 3 and the generating-function parameter is fixed at 2.",
+      "reviewer": "site-review-jNyfWMTZjvYimrRkzabXUlFM2nAE_WYUhCxtlmRFmto",
+      "scope": "This covers the second A363558 conjecture. The adjacent dyadic formula has indices 2^n with n > 0. It is recorded separately under CA07. Related OEIS entries with other parameter values define different sequences.",
+      "source_statement": "OEIS A363558, NAME and the final FORMULA entry. The generating function and both conjectures appear in Hanna's revision 2 and carry through to the approved revision 17."
+    },
+    "dependencies": "The target uses Mathlib formal power series and complex numbers. The supplied Solution.lean imports the pinned prime theorem, which uses the shared coefficient definition and coeffA_prime from the preceding module. Both upstream modules and the frozen target compile with Lean 4.35.0.",
+    "domains": "The bilateral summation indices are integers. Degrees and the prime index are natural numbers, with coefficients and both sides of the equality in ℂ.",
+    "nonvacuity": "p = 5 is prime and greater than 3, and gives a(5) = 1104. All coefficient sums are finite because each omitted summand starts above the degree being read.",
+    "preparer": "site-publication-577db502578a46aa7a0bc330aaa1afcdc0f9a52b",
+    "reviewer": "site-review-jNyfWMTZjvYimrRkzabXUlFM2nAE_WYUhCxtlmRFmto",
+    "source_sha256": "879af3ae4fc0d7bb6af3e9dde8e410be4e131cfbbb4af49a5c6b794e3ab2e05a",
+    "target_digest": "f79e3113fbb75ea8274952e493fcc93b5f6c3cca346a680d5da7463d9b4a98dc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A363558, NAME (%N) and the last FORMULA (%F), “a(p) = p*2^(p-1) + 4^p for primes p > 3 (conjecture).”",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the prime-index formula as a conjecture in OEIS A363558 (2023). TrureTuring proves the full assertion for every prime greater than three in D5.S1.Recurrence.HannaBilateral.OeisA363558Prime.result at 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f.",
+    "revision": "577db502578a46aa7a0bc330aaa1afcdc0f9a52b",
+    "sha256": "879af3ae4fc0d7bb6af3e9dde8e410be4e131cfbbb4af49a5c6b794e3ab2e05a"
+  },
+  "source_digest": "879af3ae4fc0d7bb6af3e9dde8e410be4e131cfbbb4af49a5c6b794e3ab2e05a",
+  "sources": {
+    "README.md": {
+      "sha256": "879af3ae4fc0d7bb6af3e9dde8e410be4e131cfbbb4af49a5c6b794e3ab2e05a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Inverse\nimport Mathlib.Analysis.Complex.Basic\n\n/-- Hanna's OEIS A363558 formula for the coefficients at primes greater than three. -/\ndef wishpool_target_prop : Prop :=\n  let a (m : ℕ) : ℂ :=\n    (∑ j ∈ Finset.range (m + 1),\n      PowerSeries.coeff m ((PowerSeries.X : PowerSeries ℂ) ^ j *\n        (PowerSeries.C (2 : ℂ) + PowerSeries.X ^ j) ^ (2 * j))) +\n    ∑ k ∈ Finset.Icc 1 m,\n      PowerSeries.coeff m ((PowerSeries.X : PowerSeries ℂ) ^ (2 * k ^ 2 - k) *\n        ((1 + PowerSeries.C (2 : ℂ) * PowerSeries.X ^ k) ^ (2 * k))⁻¹)\n  ∀ p : ℕ, p.Prime → 3 < p → a p = (p : ℂ) * (2 : ℂ) ^ (p - 1) + (4 : ℂ) ^ p\n",
+    "state": "preparing",
+    "target_digest": "f79e3113fbb75ea8274952e493fcc93b5f6c3cca346a680d5da7463d9b4a98dc"
+  },
+  "target_id": "proposition"
+}
